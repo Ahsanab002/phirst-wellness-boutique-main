@@ -1,0 +1,373 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Brand-Specific Wellness Design System - Individual Color Application */
+
+@import url('https://fonts.googleapis.com/css2?family=Clash+Display:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Brand Colors - Applied Individually */
+    --background: 0 0% 100%; /* White #FFFFFF */
+    --foreground: 222 22% 20%;
+
+    --card: 0 0% 100%; /* White #FFFFFF */
+    --card-foreground: 222 22% 20%;
+
+    --popover: 0 0% 100%; /* White #FFFFFF */
+    --popover-foreground: 222 22% 20%;
+
+    /* Primary Blue (#0093D3) - CTA buttons, links, section headings */
+--primary: 88 35% 49%;        /* Soft Grassy Green */
+--primary-foreground: 0 0% 100%;
+--primary-light: 88 35% 62%;  /* Lighter hover */
+--primary-dark: 88 35% 38%;   /* Darker shade */
+
+    /* Hot Pink (#EC407A) - Badges, highlights, section backgrounds */
+    --accent: 340 70% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 340 70% 85%;
+    --accent-dark: 340 70% 45%;
+
+    /* Specific Green (#8BB460) - Navigation, cards, icons, footer accents */
+    --secondary: 198 39% 48%; /* Premium Teal */
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 198 39% 70%;
+    --secondary-dark: 198 39% 38%;
+    /* Soft Peach/Orange (#FFD6A5) - Hover effects, subtle backgrounds */
+    --tertiary: 30 100% 81%;
+    --tertiary-foreground: 30 50% 25%;
+    --tertiary-light: 30 100% 90%;
+    --tertiary-dark: 30 100% 70%;
+
+    /* Light Green (#A3D900) - Product tags, icons */
+    --quaternary: 72 100% 43%;
+    --quaternary-foreground: 72 50% 25%;
+    --quaternary-light: 72 100% 85%;
+    --quaternary-dark: 72 100% 35%;
+
+    /* Neutral White/Cream (#FFFFFF, #FFF7ED) - Body background/base */
+    --base-bg: 30 100% 97%;
+    --base-bg-foreground: 30 50% 25%;
+
+    --muted: 210 40% 98%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 199 100% 41%; /* Primary Blue */
+
+    /* Design Tokens - Solid Colors Only */
+    --card-shadow: 0 8px 32px rgba(0, 147, 211, 0.15);
+    --card-hover-shadow: 0 16px 48px rgba(0, 147, 211, 0.25);
+    --glow-effect: 0 0 30px rgba(0, 147, 211, 0.4);
+    
+    /* Animation Variables */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 100% 60%;
+    --primary-foreground: 222 47% 5%;
+    --primary-light: 199 100% 85%;
+    --primary-dark: 199 100% 50%;
+
+    --accent: 340 70% 65%;
+    --accent-foreground: 222 47% 5%;
+    --accent-light: 340 70% 85%;
+    --accent-dark: 340 70% 55%;
+
+    --secondary: 89 35% 65%;
+    --secondary-foreground: 222 47% 5%;
+    --secondary-light: 89 35% 80%;
+    --secondary-dark: 89 35% 50%;
+
+    --tertiary: 30 100% 85%;
+    --tertiary-foreground: 222 47% 5%;
+    --tertiary-light: 30 100% 95%;
+    --tertiary-dark: 30 100% 75%;
+
+    --quaternary: 72 100% 60%;
+    --quaternary-foreground: 222 47% 5%;
+    --quaternary-light: 72 100% 85%;
+    --quaternary-dark: 72 100% 50%;
+
+    --base-bg: 30 100% 90%;
+    --base-bg-foreground: 222 47% 5%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 199 100% 60%;
+
+    /* Dark mode adjustments */
+    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    --card-hover-shadow: 0 16px 48px rgba(0, 147, 211, 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variation-settings: 'opsz' 32;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Brand-Specific Button Variants */
+  .btn-wellness {
+    @apply bg-primary text-white font-semibold py-4 px-8 rounded-full;
+    @apply transform transition-all duration-300 hover:scale-105 hover:shadow-xl;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+    box-shadow: var(--card-shadow);
+  }
+  
+  .btn-wellness-outline {
+    @apply border-2 border-primary text-primary font-semibold py-4 px-8 rounded-full;
+    @apply transition-all duration-300 hover:bg-primary hover:text-white hover:shadow-xl;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+
+  .btn-wellness-secondary {
+    @apply bg-secondary text-secondary-foreground font-semibold py-4 px-8 rounded-full;
+    @apply transform transition-all duration-300 hover:scale-105 hover:shadow-xl;
+    @apply focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2;
+  }
+
+  /* Enhanced Card Styles - Solid Colors */
+  .wellness-card {
+    @apply bg-card rounded-3xl p-8 shadow-lg border border-border/30;
+    @apply transition-all duration-500 hover:shadow-2xl hover:scale-[1.02];
+    box-shadow: var(--card-shadow);
+  }
+  
+  .wellness-card:hover {
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  /* Brand Color Section Backgrounds */
+  .bg-brand-primary {
+    @apply bg-primary;
+  }
+
+  .bg-brand-accent {
+    @apply bg-accent;
+  }
+
+  .bg-brand-secondary {
+    @apply bg-secondary;
+  }
+
+  .bg-brand-tertiary {
+    @apply bg-tertiary;
+  }
+
+  .bg-brand-quaternary {
+    @apply bg-quaternary;
+  }
+
+  .bg-brand-base {
+    @apply bg-base-bg;
+  }
+
+  /* Enhanced Text Styles */
+  .primary-text {
+    @apply text-primary font-bold;
+  }
+
+  .accent-text {
+    @apply text-accent font-semibold;
+  }
+
+  .secondary-text {
+    @apply text-secondary font-semibold;
+  }
+
+  /* Floating Elements */
+  .floating {
+    animation: floating 4s ease-in-out infinite;
+  }
+
+  .floating-delayed {
+    animation: floating 4s ease-in-out infinite 1s;
+  }
+
+  /* Enhanced Scroll Reveal Animation */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Enhanced Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-300 hover:scale-105 hover:shadow-xl;
+  }
+
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg;
+    box-shadow: var(--card-shadow);
+  }
+
+  .hover-glow:hover {
+    box-shadow: var(--glow-effect);
+  }
+
+  /* Enhanced Navigation Styles */
+  .nav-link {
+    @apply relative text-foreground/80 font-medium transition-all duration-300 hover:text-secondary;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-secondary transition-all duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Enhanced Product Card Styles */
+  .product-card {
+    @apply bg-white rounded-2xl shadow-lg overflow-hidden transition-all duration-500 hover:shadow-2xl hover:scale-[1.03];
+    @apply border border-border/30;
+  }
+
+  .product-card:hover {
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  /* Enhanced Form Styles */
+  .form-input {
+    @apply bg-white border-2 border-border/50 rounded-xl px-4 py-3;
+    @apply transition-all duration-300 focus:border-primary focus:ring-2 focus:ring-primary/20;
+    @apply placeholder:text-muted-foreground/60;
+  }
+
+  .form-input:focus {
+    @apply bg-white shadow-lg;
+  }
+}
+
+@layer utilities {
+  /* Enhanced Animations */
+  @keyframes floating {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(1deg); }
+    50% { transform: translateY(-15px) rotate(0deg); }
+    75% { transform: translateY(-8px) rotate(-1deg); }
+  }
+  
+  @keyframes pulse-wellness {
+    0%, 100% { 
+      box-shadow: 0 0 0 0 rgba(0, 147, 211, 0.7);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 0 0 15px rgba(0, 147, 211, 0);
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .animate-floating {
+    animation: floating 4s ease-in-out infinite;
+  }
+  
+  .animate-pulse-wellness {
+    animation: pulse-wellness 2s infinite;
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(0, 147, 211, 0.1), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s ease-out;
+  }
+}
